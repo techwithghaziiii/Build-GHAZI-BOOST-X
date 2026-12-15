@@ -1,0 +1,51 @@
+
+name: Build GHAZI BOOST X
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Download Source Code
+        uses: actions/checkout@v4
+
+      - name: Install .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Run Unit Tests
+        run: dotnet test tests/GhaziBoostX.Core.Tests -c Release
+
+      - name: Build EXE
+        run: >
+          dotnet publish src/GhaziBoostX.Desktop
+          -c Release
+          -r win-x64
+          --self-contained true
+          -p:PublishSingleFile=true
+          -p:IncludeNativeLibrariesForSelfExtract=true
+          -o publish
+
+      - name: Install Inno Setup
+        run: choco install innosetup --yes --no-progress
+
+      - name: Build Setup
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist | Out-Null
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" "installer/GhaziBoostX.iss"
+          if ($LASTEXITCODE -ne 0) { throw "Installer failed" }
+
+      - name: Upload EXE and Setup
+        uses: actions/upload-artifact@v4
+        with:
+          name: GHAZI-BOOST-X-Windows-x64
+          path: |
+            publish/GHAZI BOOST X.exe
+            dist/GHAZI BOOST X Setup.exe
