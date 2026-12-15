@@ -1,0 +1,14 @@
+GHAZI BOOST X - GITHUB UPLOAD GUIDE
+
+1. Right-click this ZIP and choose Extract All.
+2. Open the extracted GHAZI BOOST X folder. You should see these folders: src, tests, installer, .github.
+3. Open your GitHub repository, choose Add file > Upload files.
+4. IMPORTANT: Do NOT use the Choose your files button to select folders.
+   Drag the src, tests, installer and .github folders from File Explorer
+   into the large upload area in your browser.
+5. Also drag the root files: README.md, build.ps1, .gitignore.
+6. Wait for GitHub to list the files, enter a commit message, then Commit changes.
+7. Open Actions and check the Build GHAZI BOOST X workflow.
+
+Keep the folder structure exactly as shown. Do not upload the ZIP itself into GitHub.
+The folders must be at the repository root, not inside another nested folder.

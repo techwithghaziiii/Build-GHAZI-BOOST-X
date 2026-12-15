@@ -18,10 +18,17 @@ PUBG graphics manager, FPS measurement, network tools, storage analyzer, crash a
 
 ## Build (Windows, .NET 8 SDK)
 
+Run PowerShell from this project folder (or invoke the script by full path):
+
+```powershell
+.\build.ps1
 ```
-./build.ps1
-```
-Outputs: `publish/GHAZI BOOST X.exe`, `dist/GHAZI BOOST X Setup.exe` (needs Inno Setup 6). Or push to GitHub: the workflow in `.github/workflows/build.yml` runs tests, publishes the single-file exe, builds the installer and uploads all three files.
+
+Outputs: `publish/GHAZI BOOST X.exe` and, when Inno Setup 6 is installed, `dist/GHAZI BOOST X Setup.exe`. The build script checks native command exit codes and verifies expected outputs.
+
+Alternatively, push this source to GitHub and run the workflow in `.github/workflows/build.yml` (also triggered by push / pull request). On a Windows GitHub runner it runs tests, publishes the self-contained win-x64 executable, builds the installer, and uploads the EXE, Setup EXE, and source ZIP as workflow artifacts.
+
+The Inno Setup AppId has a valid GUID. This source package has not yet been compiled or tested; a successful Windows CI run is still required.
 
 ## Safety design
 
